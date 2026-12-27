@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free PDF Merge, Split &amp; Passport Photo Sheet Tool — onEline</title>
+  <meta name="description" content="Merge and split PDFs, export pages to ZIP, print passport photo sheets and strip EXIF or redact photos. Free, private, runs in your browser." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-adsense-account" content="ca-pub-4994243447898228" />
+  <link rel="canonical" href="https://oneline.cellulum.in/pdf-toolkit" />
+  <meta property="og:site_name" content="onEline" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free PDF Merge, Split &amp; Passport Photo Sheet Tool — onEline" />
+  <meta property="og:description" content="Merge and split PDFs, export pages to ZIP, print passport photo sheets and strip EXIF or redact photos. Free, private, runs in your browser." />
+  <meta property="og:url" content="https://oneline.cellulum.in/pdf-toolkit" />
+  <meta property="og:image" content="https://oneline.cellulum.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="onEline: free zero-upload exam photo resizer, PDF toolkit and GST invoice maker" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free PDF Merge, Split &amp; Passport Photo Sheet Tool — onEline" />
+  <meta name="twitter:description" content="Merge and split PDFs, export pages to ZIP, print passport photo sheets and strip EXIF or redact photos. Free, private, runs in your browser." />
+  <meta name="twitter:image" content="https://oneline.cellulum.in/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/oneline-icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#14b8a6" />
+  <link rel="stylesheet" href="/css/shared.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "onEline", "item": "https://oneline.cellulum.in/"},
+          {"@type": "ListItem", "position": 2, "name": "PDF & Photo Toolkit", "item": "https://oneline.cellulum.in/pdf-toolkit"}
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "onEline PDF & Photo Privacy Toolkit",
+        "url": "https://oneline.cellulum.in/pdf-toolkit",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+        "description": "Zero-upload browser toolkit to merge PDFs losslessly or compressed, split pages to PDF or ZIP, rotate pages, stamp KYC watermarks, bake black-box redactions, build 300 DPI passport photo print sheets, make collages, and scrub PDF/EXIF metadata."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between Lossless Vector and Compressed Raster PDF mode?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Lossless Vector mode uses pdf-lib locally to copy original PDF pages with crisp vector text and hyperlinks preserved. Compressed Raster mode renders pages through canvas as JPEGs to shrink file size, apply watermarks, or flatten redactions."}
+          },
+          {
+            "@type": "Question",
+            "name": "Can I split every page of a PDF into separate JPG images at once?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Split PDF tab and click Split All to ZIP. Each selected page (with any 90-degree rotation applied) is exported inside one downloadable ZIP archive."}
+          },
+          {
+            "@type": "Question",
+            "name": "Is black-box redaction permanent?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. Redaction boxes drawn in the Collage & Privacy tab are baked directly into the exported JPEG pixels, so the hidden area cannot be removed as a floating overlay."}
+          },
+          {
+            "@type": "Question",
+            "name": "Are my PDFs and photos uploaded anywhere?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. Merging, splitting, ZIP creation, watermarking, redaction, EXIF stripping, and metadata scrubbing all happen locally in your browser memory."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+  </div>
+
+  <header class="topbar glass">
+    <a href="/" class="brand" aria-label="onEline Home"><span class="brand-mark" aria-hidden="true">E<sup>line</sup></span><span class="brand-word">on<strong>E</strong><sup>line</sup></span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/exam-resizer">Exam Resizer</a>
+      <a href="/pdf-toolkit" class="active" aria-current="page">PDF Toolkit</a>
+      <a href="/gst-invoice">GST Invoice</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <button type="button" id="btn-theme" class="icon-btn" aria-label="Toggle light or dark theme">☀️</button>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <span class="privacy-pill">🔒 Zero-Upload • Lossless pdf-lib &amp; Compressed • Local ZIP, Redact &amp; Watermark</span>
+      <h1>PDF &amp; Photo Privacy Toolkit</h1>
+      <p>Merge PDFs (lossless vector or compressed), split &amp; rotate pages into a PDF or ZIP, add KYC watermarks, draw permanent black-box redactions, build 300 DPI passport print sheets, and scrub metadata locally.</p>
+    </section>
+
+    <section class="workbench" aria-label="PDF and photo toolkit workspace">
+      <div class="panel glass">
+        <div class="toolkit-tabs" role="tablist" aria-label="Toolkit modules">
+          <button type="button" class="toolkit-tab active" data-tool="merge" role="tab">📎 Merge PDF</button>
+          <button type="button" class="toolkit-tab" data-tool="split" role="tab">✂️ Split PDF</button>
+          <button type="button" class="toolkit-tab" data-tool="print" role="tab">🪪 Print Sheet</button>
+          <button type="button" class="toolkit-tab" data-tool="collage" role="tab">🛡️ Collage &amp; Privacy</button>
+        </div>
+
+        <label class="dropzone" id="tk-dropzone" for="tk-file-input">
+          <input type="file" id="tk-file-input" accept=".pdf,application/pdf" multiple hidden />
+          <strong id="tk-drop-title">Tap or drop PDF files to merge</strong>
+          <span id="tk-drop-sub">Processed sequentially in browser memory — zero uploads</span>
+        </label>
+
+        <!-- Merge PDF Panel -->
+        <div id="panel-merge">
+          <div id="merge-queue" class="queue-list"></div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="merge-mode">Assembly Mode</label>
+              <select id="merge-mode">
+                <option value="lossless" selected>Lossless Vector (pdf-lib — keeps sharp text &amp; links)</option>
+                <option value="compressed">Compressed Raster (smaller KB + supports watermark)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="merge-dpi">Raster Clarity</label>
+              <select id="merge-dpi">
+                <option value="1.15">Compact (110 DPI)</option>
+                <option value="1.5" selected>Balanced (150 DPI)</option>
+                <option value="2.0">Crisp (200 DPI)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="merge-name">Output Filename</label>
+              <input type="text" id="merge-name" value="oneline_merged" />
+            </div>
+          </div>
+          <div class="check-row">
+            <label><input type="checkbox" id="merge-scrub-meta" checked /> Scrub PDF Metadata (Author / Title / Producer)</label>
+          </div>
+          <div class="action-row">
+            <button type="button" id="btn-merge-clear" class="btn-glass">Clear List</button>
+            <button type="button" id="btn-merge-run" class="btn-primary" disabled>Merge &amp; Download PDF</button>
+          </div>
+        </div>
+
+        <!-- Split / Extract / Rotate / ZIP Panel -->
+        <div id="panel-split" hidden>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="split-ranges">Page Ranges or Numbers (e.g., 1, 3-5)</label>
+              <input type="text" id="split-ranges" placeholder="Leave blank to use clicked cards, or type e.g. 1, 2-3" />
+            </div>
+            <div class="field">
+              <label for="split-mode">PDF Extract Mode</label>
+              <select id="split-mode">
+                <option value="lossless" selected>Lossless Vector (pdf-lib)</option>
+                <option value="compressed">Compressed Raster</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="split-zip-dpi">ZIP Image DPI</label>
+              <select id="split-zip-dpi">
+                <option value="1.2">Compact (~120 DPI)</option>
+                <option value="1.6" selected>Balanced (~160 DPI)</option>
+                <option value="2.0">Crisp (~200 DPI)</option>
+              </select>
+            </div>
+          </div>
+          <div class="check-row">
+            <label><input type="checkbox" id="split-scrub-meta" checked /> Scrub PDF Metadata on export</label>
+          </div>
+          <div class="action-row" style="margin-bottom:0.55rem;">
+            <button type="button" id="btn-split-all" class="btn-glass btn-sm">Select All</button>
+            <button type="button" id="btn-split-none" class="btn-glass btn-sm">Clear Selection</button>
+          </div>
+          <div id="split-pages" class="page-grid"></div>
+          <div class="action-row">
+            <button type="button" id="btn-split-extract" class="btn-primary" disabled>Extract Selected PDF</button>
+            <button type="button" id="btn-split-zip" class="btn-glass" disabled>Split All to ZIP</button>
+          </div>
+        </div>
+
+        <!-- Passport Print Sheet Panel -->
+        <div id="panel-print" hidden>
+          <div class="form-grid">
+            <div class="field">
+              <label for="print-paper">Paper Size (300 DPI)</label>
+              <select id="print-paper">
+                <option value="4x6" selected>4 &times; 6 in Photo Sheet (6 copies)</option>
+                <option value="a4">A4 Sheet (12 copies)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="print-copies">Copies to Place</label>
+              <input type="number" id="print-copies" min="1" max="20" value="6" />
+            </div>
+            <div class="field">
+              <label for="print-size">Photo Spec</label>
+              <select id="print-size">
+                <option value="3.5x4.5" selected>3.5 &times; 4.5 cm (India Passport)</option>
+                <option value="2x2">2 &times; 2 in (US / Visa)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="print-guides">Cut Guides</label>
+              <select id="print-guides">
+                <option value="hairline" selected>Light Gray Cut Lines</option>
+                <option value="none">No Cut Lines</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-row">
+            <button type="button" id="btn-print-jpg" class="btn-glass" disabled>Download 300 DPI JPG</button>
+            <button type="button" id="btn-print-pdf" class="btn-primary" disabled>Download Print PDF</button>
+          </div>
+        </div>
+
+        <!-- Collage, EXIF Strip, Redaction & Watermark Panel -->
+        <div id="panel-collage" hidden>
+          <div class="form-grid">
+            <div class="field">
+              <label for="collage-layout">Layout</label>
+              <select id="collage-layout">
+                <option value="single">Single Photo (Redact / Watermark / Clean)</option>
+                <option value="2x1" selected>Side-by-Side (1&times;2 ID Front/Back)</option>
+                <option value="1x2">Stacked (2&times;1 Top/Bottom)</option>
+                <option value="2x2">2&times;2 Grid (4 Photos)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="collage-gap">Gap &amp; Border (px)</label>
+              <input type="number" id="collage-gap" min="0" max="80" value="24" />
+            </div>
+          </div>
+
+          <div class="action-row" style="margin-bottom:0.65rem;">
+            <button type="button" id="btn-redact-toggle" class="btn-glass btn-sm" disabled>⬛ Draw Redact Box</button>
+            <button type="button" id="btn-redact-undo" class="btn-glass btn-sm" disabled>↺ Undo Box</button>
+            <button type="button" id="btn-redact-clear" class="btn-glass btn-sm" disabled>Clear Boxes</button>
+          </div>
+          <p class="inline-hint" id="redact-hint">Enable Draw Redact Box to drag solid black rectangles over account numbers or sensitive ID fields before exporting.</p>
+
+          <div id="exif-summary" class="exif-kv" hidden></div>
+          <div class="action-row">
+            <button type="button" id="btn-collage-jpg" class="btn-primary" disabled>Download JPG (Baked &amp; EXIF-Free)</button>
+            <button type="button" id="btn-collage-pdf" class="btn-glass" disabled>Download PDF</button>
+          </div>
+        </div>
+
+        <!-- Shared Optional Privacy Watermark Stamp -->
+        <details class="adv-box" style="margin-top:0.9rem;margin-bottom:0;">
+          <summary>Privacy Watermark Stamp (Optional — e.g. &ldquo;FOR KYC ONLY&rdquo;)</summary>
+          <div class="adv-body">
+            <div class="check-row" style="margin-top:0;">
+              <label><input type="checkbox" id="wm-enable" /> Apply watermark to exports</label>
+            </div>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="wm-text">Watermark Text</label>
+                <input type="text" id="wm-text" placeholder="e.g., FOR KYC ONLY — 26 DEC 2026" />
+              </div>
+              <div class="field">
+                <label for="wm-pos">Placement</label>
+                <select id="wm-pos">
+                  <option value="diag" selected>Diagonal Center</option>
+                  <option value="tile">Repeated Diagonal Tile</option>
+                  <option value="corner">Bottom-Right Corner</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wm-opacity"><span>Opacity</span><span id="wm-opacity-val">28%</span></label>
+                <input type="range" id="wm-opacity" min="10" max="80" value="28" />
+              </div>
+            </div>
+            <p style="font-size:0.74rem;color:var(--muted);margin:0;">Applied on Collage, Print Sheet, Split-to-ZIP, and Compressed Raster PDF exports.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel glass">
+        <h2>
+          <span>Output Preview</span>
+          <span id="tk-badge" style="font-size:0.76rem;color:var(--muted);">Merge PDF</span>
+        </h2>
+
+        <div id="tk-status" class="status-bar">Select files on the left to begin. Everything stays inside your browser.</div>
+
+        <div class="preview-stage">
+          <div id="tk-empty" class="empty-preview">
+            Rendered PDF pages, passport photo print sheets, redacted documents, and watermarked collages appear here before download.
+          </div>
+          <canvas id="tk-canvas" hidden></canvas>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-box"><span>Files / Pages</span><strong id="tk-stat-count">—</strong></div>
+          <div class="stat-box"><span>Output Size</span><strong id="tk-stat-size">—</strong></div>
+          <div class="stat-box"><span>Privacy Mode</span><strong class="ok">Local Only</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot glass" data-slot-key="pdf-toolkit-below-tool" aria-label="Sponsored" hidden>
+      <span class="ad-label">SPONSORED</span>
+      <div class="ad-body"></div>
+    </aside>
+
+    <!-- Substantial Original SEO Guide -->
+    <article class="article-card glass">
+      <h2>How the PDF &amp; Photo Privacy Toolkit Protects Your Documents</h2>
+      <p>Preparing Aadhaar scans, bank statements, marksheets, or rental-agreement proofs usually forces people to jump between three different websites that upload personal files to cloud servers. <strong>onEline PDF &amp; Photo Toolkit</strong> combines those everyday workflows inside one zero-upload browser tab backed by sequential queuing so mid-range smartphones stay responsive.</p>
+
+      <h3>1. Lossless Vector vs. Compressed Raster PDF Operations</h3>
+      <p>In <strong>Merge PDF</strong> and <strong>Split PDF</strong>, you can pick <strong>Lossless Vector (pdf-lib)</strong> to copy original PDF pages with selectable text and hyperlinks intact, or <strong>Compressed Raster</strong> to shrink heavy scans and bake watermarks into each page. Each page thumbnail in Split PDF also supports <strong>90&deg; rotation</strong> and removal before exporting.</p>
+
+      <h3>2. Split All Pages to ZIP</h3>
+      <p>When a single multi-page PDF contains several certificates or receipts, click <strong>Split All to ZIP</strong>. onEline renders each selected page sequentially and bundles them into a clean `.zip` file using a built-in client-side archive writer—no third-party upload needed.</p>
+
+      <h3>3. Permanent Black-Box Redaction, KYC Watermarks &amp; Metadata Scrubbing</h3>
+      <ul>
+        <li><strong>Flattened Redaction:</strong> Drag black rectangles over sensitive account numbers, QR codes, or secondary ID digits in the <em>Collage &amp; Privacy</em> tab. Redactions are baked directly into the exported image pixels so hidden data cannot be lifted off as a separate layer.</li>
+        <li><strong>KYC Watermark Stamp:</strong> Add a diagonal or tiled text stamp (such as <em>FOR KYC ONLY — 26 DEC 2026</em>) to limit reuse of shared ID copies.</li>
+        <li><strong>EXIF &amp; PDF Metadata Scrubbing:</strong> Re-encoding images through HTML5 Canvas strips embedded camera GPS location tags, while <code>pdf-lib</code> clears <code>Title</code>, <code>Author</code>, <code>Subject</code>, <code>Keywords</code>, and <code>Producer</code> tags when enabled.</li>
+      </ul>
+
+      <div class="faq-grid" style="margin-top:1rem;">
+        <div class="faq-item">
+          <h3>What is the difference between Lossless Vector and Compressed Raster mode?</h3>
+          <p>Lossless Vector uses <code>pdf-lib</code> locally to preserve sharp text and links. Compressed Raster converts pages to JPEGs for smaller KB limits or watermark stamping.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I rotate sideways pages before merging or splitting?</h3>
+          <p>Yes. Every PDF in the Merge queue and every page card in Split PDF has a <code>↻</code> rotate button that turns it 90&deg; before export.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is black-box redaction safe for sharing IDs?</h3>
+          <p>Yes. Boxes drawn in the preview are permanently flattened into the output JPG/PDF pixels, eliminating hidden underlying text or overlay layers.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a href="/" class="brand" aria-label="onEline Home"><span class="brand-mark" aria-hidden="true">E<sup>line</sup></span><span class="brand-word">on<strong>E</strong><sup>line</sup></span></a>
+        <p class="footer-brand-note">Free, zero-upload browser utilities for Indian exam uploads, document flattening, and everyday digital paperwork. Operated independently as part of the Cellulum web network in Kolkata, India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools &amp; Guides</h4>
+        <ul>
+          <li><a href="/exam-resizer">Exam Photo &amp; PDF Resizer</a></li>
+          <li><a href="/pdf-toolkit">PDF &amp; Photo Toolkit</a></li>
+          <li><a href="/gst-invoice">GST Invoice &amp; UPI Maker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Trust &amp; Legal</h4>
+        <ul>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/contact">Contact &amp; Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Cellulum Network</h4>
+        <ul>
+          <li><a href="https://cellulum.in/" rel="noopener">Cellulum Home</a></li>
+          <li><a href="https://notes.cellulum.in/" rel="noopener">Study Notes</a></li>
+          <li><a href="https://tools.cellulum.in/" rel="noopener">Lab &amp; Bio Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 onEline (cellulum.in). All files stay inside your browser.</span>
+      <span><a href="/privacy-policy#ads">Ad Choices &amp; Cookies</a> &middot; <a href="mailto:contact@cellulum.in">contact@cellulum.in</a></span>
+    </div>
+  </footer>
+  <script src="/js/theme.js"></script>
+  <script src="/js/pdf-toolkit.js"></script>
+  <script src="/js/adsense.js"></script>
+</body>
+</html>

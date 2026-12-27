@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free GST Invoice &amp; UPI QR Code Maker — onEline</title>
+  <meta name="description" content="Create free GST tax invoices, bills of supply, and quotations in your browser with automatic CGST/SGST/IGST splits, scannable UPI payment QR codes, and clean A4 PDF printing." />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-adsense-account" content="ca-pub-4994243447898228" />
+  <link rel="canonical" href="https://oneline.cellulum.in/gst-invoice" />
+  <meta property="og:site_name" content="onEline" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free GST Invoice &amp; UPI QR Code Maker — onEline" />
+  <meta property="og:description" content="Create free GST tax invoices, bills of supply, and quotations in your browser with automatic CGST/SGST/IGST splits, scannable UPI payment QR codes, and clean A4 PDF printing." />
+  <meta property="og:url" content="https://oneline.cellulum.in/gst-invoice" />
+  <meta property="og:image" content="https://oneline.cellulum.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="onEline: free zero-upload exam photo resizer, PDF toolkit and GST invoice maker" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free GST Invoice &amp; UPI QR Code Maker — onEline" />
+  <meta name="twitter:description" content="Create free GST tax invoices, bills of supply, and quotations in your browser with automatic CGST/SGST/IGST splits, scannable UPI payment QR codes, and clean A4 PDF printing." />
+  <meta name="twitter:image" content="https://oneline.cellulum.in/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/oneline-icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#14b8a6" />
+  <link rel="stylesheet" href="/css/shared.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "onEline", "item": "https://oneline.cellulum.in/"},
+          {"@type": "ListItem", "position": 2, "name": "GST Invoice & UPI QR Maker", "item": "https://oneline.cellulum.in/gst-invoice"}
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "onEline GST Invoice & UPI QR Maker",
+        "url": "https://oneline.cellulum.in/gst-invoice",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+        "description": "Zero-upload browser-based GST invoice generator for Indian freelancers and small businesses with automatic CGST/SGST/IGST splits, Indian Rupee amount in words, and scannable UPI QR codes."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When should I use CGST + SGST vs IGST?",
+            "acceptedAnswer": {"@type": "Answer", "text": "When the seller and buyer are in the same state (intra-state), GST splits equally into CGST and SGST. When they are in different states (inter-state), the entire rate is charged as IGST. onEline switches automatically based on the selected seller and buyer states."}
+          },
+          {
+            "@type": "Question",
+            "name": "Are my invoices or customer details uploaded to a server?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. All invoice calculations, UPI QR generation, and printing run locally in your browser. Optional seller details are stored only in your device's localStorage if you click Save Profile."}
+          },
+          {
+            "@type": "Question",
+            "name": "How does the UPI QR code work?",
+            "acceptedAnswer": {"@type": "Answer", "text": "The tool builds a standard upi://pay deep link with your UPI ID, business name, invoice total, and invoice number so clients can scan and pay the exact amount from GPay, PhonePe, Paytm, or BHIM."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+  </div>
+
+  <header class="topbar glass">
+    <a href="/" class="brand" aria-label="onEline Home"><span class="brand-mark" aria-hidden="true">E<sup>line</sup></span><span class="brand-word">on<strong>E</strong><sup>line</sup></span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/exam-resizer">Exam Resizer</a>
+      <a href="/pdf-toolkit">PDF Toolkit</a>
+      <a href="/gst-invoice" class="active" aria-current="page">GST Invoice</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <button type="button" id="btn-theme" class="icon-btn" aria-label="Toggle light or dark theme">☀️</button>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <span class="privacy-pill">🔒 Zero-Upload • Auto CGST/SGST/IGST • Scannable UPI Payment QR</span>
+      <h1>GST Invoice &amp; UPI QR Maker</h1>
+      <p>Create print-ready GST Tax Invoices, Bills of Supply, and Quotations with automatic tax splits, Indian Rupee words, and amount-locked UPI QR codes—directly in your browser.</p>
+    </section>
+
+    <section class="gst-workbench" aria-label="GST invoice builder">
+      <!-- Left: Controls -->
+      <div class="panel glass gst-controls-col">
+        <h2>
+          <span>Invoice Details</span>
+          <button type="button" id="btn-save-profile" class="btn-glass btn-sm">Save Seller Profile</button>
+          <button type="button" id="btn-forget-profile" class="btn-glass btn-sm">Forget Saved Profile</button>
+        </h2>
+
+        <div class="form-grid three">
+          <div class="field">
+            <label for="doc-type">Document Type</label>
+            <select id="doc-type">
+              <option value="TAX INVOICE" selected>Tax Invoice (GST)</option>
+              <option value="BILL OF SUPPLY">Bill of Supply (No GST)</option>
+              <option value="QUOTATION">Quotation / Estimate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inv-no">Invoice No.</label>
+            <input type="text" id="inv-no" value="INV-2026-001" />
+          </div>
+          <div class="field">
+            <label for="inv-date">Date</label>
+            <input type="date" id="inv-date" />
+          </div>
+        </div>
+
+        <details class="adv-box" open>
+          <summary>From (Seller / Business Details &amp; UPI)</summary>
+          <div class="adv-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="seller-name">Business / Your Name</label>
+                <input type="text" id="seller-name" value="onEline Demo Studio" />
+              </div>
+              <div class="field">
+                <label for="seller-gstin">GSTIN (optional)</label>
+                <input type="text" id="seller-gstin" placeholder="e.g., 19ABCDE1234F1Z5" />
+              </div>
+              <div class="field full">
+                <label for="seller-addr">Address &amp; Phone / Email</label>
+                <input type="text" id="seller-addr" placeholder="Street, City, PIN • +91-XXXXXXXXXX" />
+              </div>
+              <div class="field">
+                <label for="seller-state">Seller State</label>
+                <select id="seller-state"></select>
+              </div>
+              <div class="field">
+                <label for="seller-upi">UPI ID (for QR Code)</label>
+                <input type="text" id="seller-upi" placeholder="e.g., yourname@upi" />
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="adv-box" open>
+          <summary>Bill To (Customer Details)</summary>
+          <div class="adv-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="buyer-name">Customer / Client Name</label>
+                <input type="text" id="buyer-name" placeholder="Client or Company Name" />
+              </div>
+              <div class="field">
+                <label for="buyer-gstin">Client GSTIN (optional)</label>
+                <input type="text" id="buyer-gstin" placeholder="Leave blank for B2C" />
+              </div>
+              <div class="field">
+                <label for="buyer-addr">Billing Address</label>
+                <input type="text" id="buyer-addr" placeholder="City, State, PIN" />
+              </div>
+              <div class="field">
+                <label for="buyer-state">Place of Supply (State)</label>
+                <select id="buyer-state"></select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <h2 style="margin-top:0.25rem;">
+          <span>Line Items</span>
+          <button type="button" id="btn-add-item" class="btn-glass btn-sm">+ Add Item</button>
+        </h2>
+        <div id="item-rows" class="item-rows"></div>
+
+        <div class="form-grid three">
+          <div class="field">
+            <label for="inv-discount">Discount (&#8377;)</label>
+            <input type="number" id="inv-discount" min="0" step="0.01" value="0" />
+          </div>
+          <div class="field">
+            <label for="inv-shipping">Shipping / Extra (&#8377;)</label>
+            <input type="number" id="inv-shipping" min="0" step="0.01" value="0" />
+          </div>
+          <div class="field">
+            <label for="inv-round">Round Off Total</label>
+            <select id="inv-round">
+              <option value="yes" selected>Yes (Nearest &#8377;1)</option>
+              <option value="no">No (Exact Paise)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="inv-ship-gst">GST on Shipping / Extra Charges</label>
+            <select id="inv-ship-gst">
+              <option value="auto" selected>Auto (highest item rate)</option>
+              <option value="0">0%</option>
+              <option value="5">5%</option>
+              <option value="12">12%</option>
+              <option value="18">18%</option>
+              <option value="28">28%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inv-rcm">Reverse Charge Applicable?</label>
+            <select id="inv-rcm">
+              <option value="No" selected>No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="inv-notes">Payment Notes / Terms</label>
+          <input type="text" id="inv-notes" value="Thank you for your business. Please pay within 7 days." />
+        </div>
+      </div>
+
+      <!-- Right: Live Invoice Paper Preview -->
+      <div class="panel glass gst-preview-col">
+        <div class="inv-toolbar" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+          <h2 style="margin:0;">Live Invoice Preview</h2>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" id="btn-copy-upi" class="btn-glass btn-sm">Copy UPI Link</button>
+            <button type="button" id="btn-print-inv" class="btn-primary btn-sm">Print / Save A4 PDF</button>
+          </div>
+        </div>
+
+        <div id="invoice-paper" class="invoice-paper">
+          <div class="inv-head">
+            <div class="inv-brand">
+              <span class="inv-badge" id="p-doc-type">TAX INVOICE</span>
+              <h3 id="p-seller-name">onEline Demo Studio</h3>
+              <p id="p-seller-addr"></p>
+              <p id="p-seller-meta"></p>
+            </div>
+            <div class="inv-meta">
+              <p><strong>Invoice #:</strong> <span id="p-inv-no">INV-2026-001</span></p>
+              <p><strong>Date:</strong> <span id="p-inv-date"></span></p>
+              <p id="p-tax-mode" style="color:#0f766e;font-weight:700;margin-top:0.2rem;"></p>
+              <p id="p-rcm"></p>
+            </div>
+          </div>
+
+          <div class="inv-parties">
+            <div class="inv-party">
+              <strong>Bill To</strong>
+              <div class="p-name" id="p-buyer-name">Customer Name</div>
+              <p id="p-buyer-addr"></p>
+              <p id="p-buyer-meta"></p>
+            </div>
+            <div class="inv-party">
+              <strong>Place of Supply</strong>
+              <div class="p-name" id="p-pos-state"></div>
+              <p id="p-supply-type"></p>
+            </div>
+          </div>
+
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Description</th>
+                <th>HSN/SAC</th>
+                <th class="num">Qty</th>
+                <th class="num">Rate (&#8377;)</th>
+                <th class="num">GST %</th>
+                <th class="num">Amount (&#8377;)</th>
+              </tr>
+            </thead>
+            <tbody id="p-items-body"></tbody>
+          </table>
+
+          <div class="inv-bottom">
+            <div>
+              <div class="inv-upi-box" id="p-upi-box">
+                <div class="inv-qr-wrap" id="p-qr-wrap">
+                  <span style="font-size:0.62rem;color:#64748b;text-align:center;">Add UPI ID</span>
+                </div>
+                <div class="inv-upi-text">
+                  <strong style="color:#0f172a;">Scan &amp; Pay via UPI</strong><br />
+                  ID: <span id="p-upi-id">—</span><br />
+                  Amount: <strong>&#8377;<span id="p-upi-amt">0.00</span></strong><br />
+                  <span style="font-size:0.64rem;color:#64748b;">Works with GPay, PhonePe, Paytm, BHIM</span>
+                </div>
+              </div>
+              <p class="inv-words"><strong>In words:</strong> <span id="p-amt-words">Zero Rupees Only</span></p>
+            </div>
+
+            <div class="inv-totals">
+              <div class="inv-tot-row"><span>Items Total</span><span id="p-subtotal">&#8377;0.00</span></div>
+              <div class="inv-tot-row" id="row-discount" hidden><span>Discount</span><span id="p-discount">-&#8377;0.00</span></div>
+              <div class="inv-tot-row" id="row-shipping" hidden><span id="p-shipping-label">Shipping / Extra</span><span id="p-shipping">&#8377;0.00</span></div>
+              <div class="inv-tot-row" id="row-taxable" hidden><span>Taxable Value</span><span id="p-taxable">&#8377;0.00</span></div>
+              <div class="inv-tot-row" id="row-cgst"><span>CGST</span><span id="p-cgst">&#8377;0.00</span></div>
+              <div class="inv-tot-row" id="row-sgst"><span>SGST</span><span id="p-sgst">&#8377;0.00</span></div>
+              <div class="inv-tot-row" id="row-igst" hidden><span>IGST</span><span id="p-igst">&#8377;0.00</span></div>
+              <div class="inv-tot-row" id="row-round" hidden><span>Round Off</span><span id="p-round">&#8377;0.00</span></div>
+              <div class="inv-tot-row grand"><span>Grand Total</span><span id="p-grand">&#8377;0.00</span></div>
+            </div>
+          </div>
+
+          <div class="inv-notes">
+            <div>
+              <strong style="color:#0f172a;">Terms &amp; Notes:</strong><br />
+              <span id="p-notes">Thank you for your business. Please pay within 7 days.</span>
+            </div>
+            <div class="inv-sign">
+              <div class="inv-sign-line">Authorized Signatory</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot glass" data-slot-key="gst-below-tool" aria-label="Sponsored" hidden>
+      <span class="ad-label">SPONSORED</span>
+      <div class="ad-body"></div>
+    </aside>
+
+    <!-- Substantial Original SEO Guide -->
+    <article class="article-card glass">
+      <h2>How to Use the GST Invoice &amp; UPI QR Maker</h2>
+      <p>Freelancers, tutors, diagnostic labs, and small retail shops in India frequently need to send a clean PDF bill over WhatsApp without subscribing to bulky accounting software. <strong>onEline GST Invoice &amp; UPI QR Maker</strong> runs entirely inside your browser—enter your details, add line items, and click <strong>Print / Save A4 PDF</strong> to export a crisp invoice with an amount-locked UPI payment QR code.</p>
+
+      <h3>1. Automatic Intra-State (CGST + SGST) vs. Inter-State (IGST) Split</h3>
+      <p>Select your <strong>Seller State</strong> and the customer's <strong>Place of Supply</strong>. When both match, GST splits equally into <strong>CGST</strong> and <strong>SGST</strong> (for example, 18% becomes 9% CGST + 9% SGST). When they differ, the full tax rate appears automatically as <strong>IGST</strong>. Switching Document Type to <em>Bill of Supply</em> hides GST lines cleanly for non-GST or exempt billing.</p>
+
+      <h3>2. Scannable Amount-Locked UPI QR Codes</h3>
+      <p>Adding your UPI ID (such as <code>yourname@okaxis</code> or <code>shop@ybl</code>) encodes a standard <code>upi://pay</code> link containing the payee address, business name, exact invoice total, and invoice number. Clients can scan the printed or PDF bill directly with GPay, PhonePe, Paytm, or BHIM without typing amounts manually.</p>
+
+      <h3>3. Private Local Profile Storage</h3>
+      <p>Clicking <strong>Save Seller Profile</strong> stores your business name, GSTIN, address, state, and UPI ID strictly inside your browser's <code>localStorage</code> so you do not have to retype them on your next bill. Nothing is sent to our servers.</p>
+
+      <div class="callout-box warn">
+        <strong>Accounting Notice:</strong> GST is calculated on the taxable value after discount, and shipping or extra charges are taxed at the highest item rate unless you choose another rate. This tool is a convenience, not tax advice: always confirm HSN/SAC codes, GST registration rules, and mandatory e-invoicing thresholds applicable to your business with a Chartered Accountant.
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a href="/" class="brand" aria-label="onEline Home"><span class="brand-mark" aria-hidden="true">E<sup>line</sup></span><span class="brand-word">on<strong>E</strong><sup>line</sup></span></a>
+        <p class="footer-brand-note">Free, zero-upload browser utilities for Indian exam uploads, document flattening, and everyday digital paperwork. Operated independently as part of the Cellulum web network in Kolkata, India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tools &amp; Guides</h4>
+        <ul>
+          <li><a href="/exam-resizer">Exam Photo &amp; PDF Resizer</a></li>
+          <li><a href="/pdf-toolkit">PDF &amp; Photo Toolkit</a></li>
+          <li><a href="/gst-invoice">GST Invoice &amp; UPI Maker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Trust &amp; Legal</h4>
+        <ul>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/contact">Contact &amp; Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Cellulum Network</h4>
+        <ul>
+          <li><a href="https://cellulum.in/" rel="noopener">Cellulum Home</a></li>
+          <li><a href="https://notes.cellulum.in/" rel="noopener">Study Notes</a></li>
+          <li><a href="https://tools.cellulum.in/" rel="noopener">Lab &amp; Bio Tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 onEline (cellulum.in). All files stay inside your browser.</span>
+      <span><a href="/privacy-policy#ads">Ad Choices &amp; Cookies</a> &middot; <a href="mailto:contact@cellulum.in">contact@cellulum.in</a></span>
+    </div>
+  </footer>
+  <script src="/js/theme.js"></script>
+  <script src="/js/gst-invoice.js"></script>
+  <script src="/js/adsense.js"></script>
+</body>
+</html>
